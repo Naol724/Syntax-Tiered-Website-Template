@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiered Website Template Suite — Project Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --surface: #121a2b;
+      --surface-alt: #1a2438;
+      --border: #243250;
+      --text: #e8edf5;
+      --text-dim: #8d9bb5;
+      --text-faint: #5b6883;
+      --cyan: #3fe3d4;
+      --cyan-dim: rgba(63, 227, 212, 0.12);
+      --small: #9aa7bd;
+      --medium: #38bdf8;
+      --premium: #fbbf24;
+      --radius: 10px;
+      --max: 1180px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    code,
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* ---------- Layout ---------- */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* ---------- Top bar (mobile) ---------- */
+    .topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 15, 26, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .topbar .brand span {
+      color: var(--cyan);
+    }
+
+    .menu-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .sidebar .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .sidebar .brand span {
+      color: var(--cyan);
+    }
+
+    .sidebar .sub {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      margin-bottom: 28px;
+    }
+
+    .nav-group-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-faint);
+      margin: 18px 0 8px;
+    }
+
+    .sidebar nav ul {
+      list-style: none;
+    }
+
+    .sidebar nav a {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      padding: 7px 10px;
+      border-radius: 7px;
+      border-left: 2px solid transparent;
+      transition: all .15s ease;
+    }
+
+    .sidebar nav a:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .sidebar nav a.active {
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border-left: 2px solid var(--cyan);
+    }
+
+    /* tier legend in sidebar */
+    .tier-legend {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tier-legend .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .dot.small {
+      background: var(--small);
+    }
+
+    .dot.medium {
+      background: var(--medium);
+    }
+
+    .dot.premium {
+      background: var(--premium);
+    }
+
+    /* ---------- Main content ---------- */
+    main {
+      padding: 48px 40px 100px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 56px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 680px;
+    }
+
+    .hero p {
+      color: var(--text-dim);
+      max-width: 620px;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tier-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tier-badge.small {
+      border-color: rgba(154, 167, 189, 0.35);
+      color: var(--small);
+    }
+
+    .tier-badge.medium {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--medium);
+    }
+
+    .tier-badge.premium {
+      border-color: rgba(251, 191, 36, 0.35);
+      color: var(--premium);
+    }
+
+    /* sections */
+    section {
+      margin-bottom: 64px;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    section h2 .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    .section-intro {
+      color: var(--text-dim);
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 28px 0 12px;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      margin: 16px 0 8px;
+      color: var(--text-dim);
+    }
+
+    p {
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      max-width: 760px;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    /* Cards (tier features) */
+    .tier-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 20px 0 32px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      border-top: 3px solid var(--small);
+    }
+
+    .tier-card.medium {
+      border-top-color: var(--medium);
+    }
+
+    .tier-card.premium {
+      border-top-color: var(--premium);
+    }
+
+    .tier-card h4 {
+      color: var(--text);
+      font-size: 1rem;
+      margin-top: 0;
+    }
+
+    .tier-card .target {
+      font-size: 0.82rem;
+      color: var(--text-faint);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tier-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .tier-card ul li {
+      font-size: 0.86rem;
+      color: var(--text-dim);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .tier-card ul li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+    }
+
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.yes {
+      color: var(--cyan);
+    }
+
+    td.no {
+      color: var(--text-faint);
+    }
+
+    th.small {
+      color: var(--small);
+    }
+
+    th.medium {
+      color: var(--medium);
+    }
+
+    th.premium {
+      color: var(--premium);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      margin-top: 24px;
+      padding-left: 36px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .t-item {
+      position: relative;
+      padding-bottom: 28px;
+    }
+
+    .t-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .t-dot {
+      position: absolute;
+      left: -36px;
+      top: 2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .t-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .t-content h4 {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .t-content p {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    .t-tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .t-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    /* Code block */
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    pre .comment {
+      color: var(--text-faint);
+    }
+
+    pre .key {
+      color: var(--cyan);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 18px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+
+    .checklist li:hover {
+      border-color: var(--cyan);
+    }
+
+    .checklist li.done {
+      color: var(--text-faint);
+      text-decoration: line-through;
+    }
+
+    .check-box {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid var(--text-faint);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--bg);
+    }
+
+    .checklist li.done .check-box {
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .checklist li.done .check-box::after {
+      content: "✓";
+    }
+
+    .note {
+      font-size: 0.82rem;
+      color: var(--text-faint);
+      border-left: 2px solid var(--border);
+      padding: 8px 14px;
+      margin: 14px 0;
+      font-style: italic;
+    }
+
+    .placeholder {
+      color: var(--text-faint);
+      font-style: italic;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--text-faint);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    /* fade-in on scroll */
+    section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:880px) {
+      .topbar {
+        display: flex;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: auto;
+        background: var(--bg);
+        border-right: none;
+        transform: translateY(-110%);
+        transition: transform .25s ease;
+        z-index: 40;
+        padding: 20px 24px;
+      }
+
+      .sidebar.open {
+        transform: translateY(0);
+      }
+
+      .sidebar .brand,
+      .sidebar .sub {
+        display: none;
+      }
+
+      main {
+        padding: 24px 20px 80px;
+      }
+
+      .hero {
+        padding-top: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Mobile top bar -->
+  <div class="topbar">
+    <div class="brand">SYNTAX<span>/</span>docs by <span>Naol Gonfa</span> </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">SYNTAX<span>/</span>docs </div>
+      <div class="sub">Internship Project Documentation</div>
+      <nav>
+        <ul>
+          <li><a href="#overview">Project Overview</a></li>
+          <li><a href="#timeline">Project Timeline</a></li>
+          <li><a href="#features">Features by Tier</a></li>
+          <li><a href="#setup">Setup &amp; Installation</a></li>
+          <li><a href="#ai-chat">AI Chat Assistant</a></li>
+          <li><a href="#qa">Testing &amp; QA</a></li>
+        </ul>
+      </nav>
+      <div class="tier-legend">
+        <div class="row"><span class="dot small"></span> Small — Starter tier</div>
+        <div class="row"><span class="dot medium"></span> Medium — Growth tier</div>
+        <div class="row"><span class="dot premium"></span> Premium — Pro tier</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main>
+      <div class="hero">
+        <div class="eyebrow">Internship Project — Syntax Software Solutions</div>
+        <h1>Tiered Website Template Suite</h1>
+        <p>Three production-ready website templates — Small, Medium, and Premium — built to demonstrate the agency's
+          service packages to prospective clients, complete with shared design system, multilingual AI assistant, and
+          full QA coverage.</p>
+        <div class="badge-row">
+          <span class="tier-badge small">● Small — Starter</span>
+          <span class="tier-badge medium">● Medium — Growth</span>
+          <span class="tier-badge premium">● Premium — Pro</span>
+        </div>
+      </div>
+
+      <!-- Overview -->
+      <section id="overview">
+        <h2><span class="num">01</span> Project Overview</h2>
+        <p><strong>Purpose:</strong> This project was developed as part of a software development internship at Syntax
+          Software Solutions, an Ethiopian software agency based in Addis Ababa. The goal was to create three website
+          templates representing the agency's standard service tiers — <strong>Small</strong>, <strong>Medium</strong>,
+          and <strong>Premium</strong> — which can be presented to prospective clients as concrete examples of what each
+          package includes.</p>
+        <p><strong>Business concept:</strong> To ensure realistic and cohesive design across all three tiers, the
+          templates were built around a single fictional business concept: <span class="placeholder">[your niche, e.g.
+            "a private security services company"]</span>. This allows direct comparison between tiers, as each
+          successive package builds upon the same brand identity while adding more pages, features, and functionality.
+        </p>
+
+        <h3>Technology Stack</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+          <li style="color:var(--text-dim);font-size:0.92rem;"><strong>Frontend —</strong> React, Next.js (App Router),
+            TypeScript</li>
+          <li style="color:var(--text-dim);font-size:0.92rem;"><strong>Styling —</strong> Tailwind CSS</li>
+          <li style="color:var(--text-dim);font-size:0.92rem;"><strong>Database —</strong> <span
+              class="placeholder">[MongoDB or PostgreSQL]</span>, used for form submissions, content storage, and
+            Premium-tier auth/dashboard data</li>
+          <li style="color:var(--text-dim);font-size:0.92rem;"><strong>AI Integration —</strong> Multilingual chat
+            assistant via a Next.js API route (Premium tier)</li>
+        </ul>
+      </section>
+
+      <!-- Timeline -->
+      <section id="timeline">
+        <h2><span class="num">02</span> Project Timeline(6 Weeks)</h2>
+        <p class="section-intro">The project followed a structured 6-week schedule, progressing from foundational
+          development through to final quality assurance.</p>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-dot">1</div>
+            <div class="t-content">
+              <h4>Week-1:- Small Tier Development</h4>
+              <p>Designed and built the Small package — core pages (Home, About, Services, Contact), responsive layout,
+                and the shared design system / component library used across all tiers.</p>
+              <div class="t-tags"><span class="t-tag">Design system</span><span class="t-tag">Core pages</span></div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot">2</div>
+            <div class="t-content">
+              <h4>Week-2:- Medium Tier Development</h4>
+              <p>Extended into the Medium package — added Portfolio/Gallery, Blog/News, and Testimonials pages,
+                animations, and enhanced SEO.</p>
+              <div class="t-tags"><span class="t-tag">Gallery</span><span class="t-tag">Blog</span><span
+                  class="t-tag">SEO</span></div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot">3-4</div>
+            <div class="t-content">
+              <h4>Week-3 & 4:- Premium Tier Development</h4>
+              <p>Built the Premium package — user authentication, admin dashboard, booking/inquiry system, and the
+                multilingual AI chat assistant.</p>
+              <div class="t-tags"><span class="t-tag">Auth</span><span class="t-tag">Dashboard</span><span
+                  class="t-tag">AI chat</span></div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot">5</div>
+            <div class="t-content">
+              <h4>Week-5:- Manual &amp; Automated Testing</h4>
+              <p>Conducted manual testing across browsers and devices, and wrote automated test cases (e.g. Cypress)
+                covering forms, authentication, navigation, and the AI chat assistant. Bugs found were logged and fixed.
+              </p>
+              <div class="t-tags"><span class="t-tag">Cross-browser</span><span class="t-tag">Cypress</span><span
+                  class="t-tag">Bug fixes</span></div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot">6</div>
+            <div class="t-content">
+              <h4>Week-6:- Performance Testing</h4>
+              <p>Ran Lighthouse audits across all three tiers, optimized load times (image compression, lazy loading,
+                code splitting), and finalized documentation.</p>
+              <div class="t-tags"><span class="t-tag">Lighthouse</span><span class="t-tag">Optimization</span><span
+                  class="t-tag">Docs</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <h2><span class="num">03</span> Features by Tier</h2>
+        <div class="tier-cards">
+          <div class="tier-card small">
+            <h4>Small — Starter / 1-Week</h4>
+            <p style="font-size:0.82rem;margin:0;">3-4 pages: Home, About, Services, Contact</p>
+            <ul>
+              <li>Fully responsive design</li>
+              <li>Hero section with intro</li>
+              <li>Service highlights overview</li>
+              <li>Contact form with DB storage</li>
+              <li>Basic SEO (meta tags, titles)</li>
+            </ul>
+            <div class="target">For solo entrepreneurs and new businesses needing a professional presence.</div>
+          </div>
+          <div class="tier-card medium">
+            <h4>Medium — Growth / 1-Week</h4>
+            <p style="font-size:0.82rem;margin:0;">5-7 pages: + Portfolio, Blog/News, Testimonials</p>
+            <ul>
+              <li>Animated UI &amp; transitions</li>
+              <li>Filterable image gallery</li>
+              <li>Blog/news for ongoing content</li>
+              <li>Testimonials display</li>
+              <li>Sitemap &amp; structured metadata</li>
+              <li>Enhanced contact form validation</li>
+            </ul>
+            <div class="target">For established businesses wanting credibility and a polished brand.</div>
+          </div>
+          <div class="tier-card premium">
+            <h4>Premium — Pro / 2-week</h4>
+            <p style="font-size:0.82rem;margin:0;">7+ pages: + Dashboard, Booking system</p>
+            <ul>
+              <li>User authentication (login/signup)</li>
+              <li>Admin dashboard for bookings/leads</li>
+              <li>Multilingual AI chat assistant</li>
+              <li>Database-backed booking system</li>
+              <li>Advanced interactivity &amp; dynamic data</li>
+            </ul>
+            <div class="target">For growing businesses needing a functional system, not just a site.</div>
+          </div>
+        </div>
+
+        <h3>Feature Comparison</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="small">Small</th>
+                <th class="medium">Medium</th>
+                <th class="premium">Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pages</td>
+                <td>3-4</td>
+                <td>5-7</td>
+                <td>7+</td>
+              </tr>
+              <tr>
+                <td>Responsive design</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>Contact form</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓ enhanced</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>Blog / News</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>Gallery / Portfolio</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>Testimonials</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>User authentication</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>Admin dashboard</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>AI chat assistant</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>Booking / request system</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Setup -->
+      <section id="setup">
+        <h2><span class="num">04</span> Setup &amp; Installation</h2>
+        <div class="note">To be finalized once the tech stack and environment configuration are confirmed.</div>
+
+        <h4>Prerequisites</h4>
+        <p style="margin-top:-6px;">Node.js <span class="placeholder">[version]</span> · <span class="placeholder">[npm
+            / yarn / pnpm]</span> · <span class="placeholder">[MongoDB / PostgreSQL]</span> instance</p>
+
+        <h4>Environment Variables</h4>
+        <pre><span class="key">DATABASE_URL</span>=
+<span class="key">AI_API_KEY</span>=
+<span class="key">NEXTAUTH_SECRET</span>=</pre>
+
+        <h4>Installation Steps</h4>
+        <pre><span class="comment"># Clone the repository</span>
+git clone [repo-url]
+
+<span class="comment"># Install dependencies</span>
+npm install
+
+<span class="comment"># Set up environment variables</span>
+cp .env.example .env.local
+
+<span class="comment"># Run database migrations / setup</span>
+[command here]
+
+<span class="comment"># Start the development server</span>
+npm run dev</pre>
+      </section>
+
+      <!-- AI Chat -->
+      <section id="ai-chat">
+        <h2><span class="num">05</span> AI Chat Assistant</h2>
+        <p>The Premium tier includes an AI-powered chat assistant embedded as a floating widget. Visitors can ask
+          questions about the business — services, hours, location, pricing — and get conversational responses in real
+          time. The assistant automatically detects and responds in whichever language the visitor uses (English,
+          Amharic, Oromo, etc.).</p>
+
+        <h3>How it works</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li style="font-size:0.92rem;color:var(--text-dim);"><strong>Frontend —</strong> floating chat widget with
+            message input and history.</li>
+          <li style="font-size:0.92rem;color:var(--text-dim);"><strong>Backend —</strong> Next.js API route
+            (<code>/api/chat</code>) attaches a system prompt and calls the <span class="placeholder">[Anthropic /
+              OpenAI]</span> API, keeping the API key server-side.</li>
+          <li style="font-size:0.92rem;color:var(--text-dim);"><strong>System prompt —</strong> contains business info
+            (services, hours, location, pricing) so responses stay accurate.</li>
+          <li style="font-size:0.92rem;color:var(--text-dim);"><strong>Multilingual —</strong> the model detects and
+            responds in the visitor's language automatically, no translation layer needed.</li>
+        </ul>
+
+        <h3>Usage limits &amp; cost</h3>
+        <p>Each message incurs a small per-request cost. For production use, set a per-session message limit, monitor
+          usage via the provider dashboard, budget a monthly allowance, and consider caching common Q&amp;A pairs.</p>
+
+        <h3>Customizing for a real client</h3>
+        <p>Replace the placeholder business info in the system prompt, generate a new API key for the client's account,
+          adjust the assistant's tone to match their brand voice, and test with sample questions in the client's
+          relevant languages.</p>
+      </section>
+
+      <!-- Testing -->
+      <section id="qa">
+        <h2><span class="num">06</span> Testing &amp; Quality Assurance</h2>
+        <p class="section-intro">QA was conducted across the final two weeks: <strong>Week 5</strong> focused on manual
+          and automated functional testing, while <strong>Week 6</strong> focused on performance testing and
+          optimization.</p>
+
+        <h3>Cross-browser &amp; responsive testing</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Browser</th>
+                <th>Desktop</th>
+                <th>Tablet</th>
+                <th>Mobile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chrome</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+              <tr>
+                <td>Firefox</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+              <tr>
+                <td>Safari</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+              <tr>
+                <td>Edge</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.85rem;margin-top:10px;">Screen sizes tested: <span class="placeholder">[e.g. 320px, 768px,
+            1024px, 1440px]</span></p>
+
+        <h3>Functional test cases</h3>
+        <p style="font-size:0.82rem;margin-bottom:4px;">Click an item to mark it as covered — for your own tracking
+          while testing.</p>
+
+        <h4>Contact / Inquiry forms</h4>
+        <ul class="checklist">
+          <li><span class="check-box"></span>Required field validation (empty submissions blocked)</li>
+          <li><span class="check-box"></span>Email format validation</li>
+          <li><span class="check-box"></span>Successful submission confirmation displayed</li>
+          <li><span class="check-box"></span>Data correctly saved to database</li>
+          <li><span class="check-box"></span>Error handling when database is unreachable</li>
+        </ul>
+
+        <h4>Authentication (Premium tier)</h4>
+        <ul class="checklist">
+          <li><span class="check-box"></span>Signup with valid credentials</li>
+          <li><span class="check-box"></span>Login with correct / incorrect credentials</li>
+          <li><span class="check-box"></span>Session persistence across page reloads</li>
+          <li><span class="check-box"></span>Logout functionality</li>
+          <li><span class="check-box"></span>Protected routes redirect unauthenticated users</li>
+        </ul>
+
+        <h4>Navigation</h4>
+        <ul class="checklist">
+          <li><span class="check-box"></span>All menu links route to the correct pages</li>
+          <li><span class="check-box"></span>Mobile menu opens / closes correctly</li>
+          <li><span class="check-box"></span>No broken links or 404 errors</li>
+          <li><span class="check-box"></span>Active page highlighting in nav</li>
+        </ul>
+
+        <h4>AI chat assistant</h4>
+        <ul class="checklist">
+          <li><span class="check-box"></span>Widget opens / closes correctly</li>
+          <li><span class="check-box"></span>Responds accurately to business-related questions</li>
+          <li><span class="check-box"></span>Correctly detects and responds in multiple languages</li>
+          <li><span class="check-box"></span>Handles empty input gracefully</li>
+          <li><span class="check-box"></span>Displays error message if the API call fails</li>
+          <li><span class="check-box"></span>Message limit / usage cap functions as expected</li>
+        </ul>
+
+        <h3>Bugs found &amp; fixed</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Description</th>
+                <th>Severity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td class="placeholder">e.g. Mobile nav overlaps hero text</td>
+                <td class="placeholder">Low / Med / High</td>
+                <td class="placeholder">Fixed</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Performance results (Lighthouse)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="small">Small</th>
+                <th class="medium">Medium</th>
+                <th class="premium">Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Performance</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+              <tr>
+                <td>Accessibility</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+              <tr>
+                <td>Best Practices</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+              <tr>
+                <td>SEO</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+                <td class="placeholder">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.85rem;margin-top:10px;">Optimizations applied: <span class="placeholder">[e.g. image
+            compression, lazy loading, code splitting]</span></p>
+      </section>
+
+      <footer>
+        Prepared as part of the Syntax Software Solutions Internship Program — 2026
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+    // close menu when a nav link is tapped (mobile)
+    sidebar.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => sidebar.classList.remove('open'));
+    });
+
+    // Active link highlighting on scroll
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.sidebar nav a');
+    const setActive = () => {
+      let current = sections[0].id;
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    };
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    // Fade-in sections on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(sec => observer.observe(sec));
+
+    // Checklist toggle
+    document.querySelectorAll('.checklist li').forEach(item => {
+      item.addEventListener('click', () => item.classList.toggle('done'));
+    });
+  </script>
+</body>
+
+</html>
